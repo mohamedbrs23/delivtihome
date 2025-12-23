@@ -193,21 +193,7 @@
         </p>
 
         <form id="estimateForm" class="space-y-6">
-            <!-- Adresses -->
-<div>
-    <label class="block mb-2 font-semibold">Adresse de départ (France)</label>
-    <input type="text" id="adresseDepart"
-           placeholder="Ex : 10 rue de Paris, Lyon"
-           class="w-full rounded-lg p-3 bg-gray-900 border border-gray-700">
-</div>
-
-<div>
-    <label class="block mb-2 font-semibold">Adresse d’arrivée (France)</label>
-    <input type="text" id="adresseArrivee"
-           placeholder="Ex : 25 avenue Victor Hugo, Marseille"
-           class="w-full rounded-lg p-3 bg-gray-900 border border-gray-700">
-</div>
-
+            
 
             <!-- Superficie -->
             <div>
@@ -345,84 +331,106 @@
 </div>
 
 <script>
-document.getElementById('calculateBtn').addEventListener('click', function () {
+document.addEventListener('DOMContentLoaded', function () {
 
-    const surface = parseInt(document.getElementById('surface').value) || 0;
-    const formule = document.querySelector('select[name="formule"]').value;
-    const charge = document.querySelector('select[name="charge"]').value;
+    const btn = document.getElementById('calculateBtn');
+    const result = document.getElementById('result');
 
-    const etagesDepart = parseInt(document.querySelector('input[name="etages_depart"]').value) || 0;
-    const etagesArrivee = parseInt(document.querySelector('input[name="etages_arrivee"]').value) || 0;
+    btn.addEventListener('click', function () {
 
-    const ascDepart = document.querySelector('select[name="ascenseur_depart"]').value;
-    const ascArrivee = document.querySelector('select[name="ascenseur_arrivee"]').value;
+        const surface = parseFloat(document.getElementById('surface').value);
 
-    const monteDepart = document.querySelector('select[name="monte_depart"]').value;
-    const monteArrivee = document.querySelector('select[name="monte_arrivee"]').value;
+        if (!surface || surface <= 0) {
+            result.innerHTML = "❌ Veuillez saisir une superficie valide.";
+            return;
+        }
 
-    const manutentionDepart = document.querySelector('select[name="manutention_depart"]').value;
-    const manutentionArrivee = document.querySelector('select[name="manutention_arrivee"]').value;
+        const form = document.getElementById('estimateForm');
+        const data = new FormData(form);
 
-    /* ===============================
-       1. Surface → Volume
-    =============================== */
-    let volume = 10;
-    if (surface <= 20) volume = 10;
-    else if (surface <= 30) volume = 15;
-    else if (surface <= 45) volume = 22.5;
-    else if (surface <= 60) volume = 30;
-    else if (surface <= 75) volume = 35;
-    else if (surface <= 90) volume = 45;
-    else if (surface <= 110) volume = 55;
-    else volume = 65;
+        /* =========================
+           1. VOLUME RÉALISTE (T1 → T7)
+           ≈ 0,45 m³ / m²
+        ========================= */
+        const volume = surface * 0.45;
 
-    /* ===============================
-       2. Prix de base
-    =============================== */
-    let prix = volume * 45;
+        /* =========================
+           2. PRIX AU M³ (LOCAL)
+           Prix moyens FR
+        ========================= */
+        let prixM3 = 0;
+        switch (data.get('formule')) {
+            case 'eco': prixM3 = 25; break;
+            case 'standard': prixM3 = 32; break;
+            case 'cle': prixM3 = 45; break;
+        }
 
-    /* ===============================
-       3. Formule
-    =============================== */
-    if (formule === 'standard') prix *= 1.25;
-    if (formule === 'cle') prix *= 1.5;
+        let total = volume * prixM3;
 
-    /* ===============================
-       4. Charge
-    =============================== */
-    if (charge === 'charge') prix += 150;
+        /* =========================
+           3. CHARGE DU LOGEMENT
+        ========================= */
+        if (data.get('charge') === 'charge') {
+            total *= 1.10; // +10% (réaliste)
+        }
 
-    /* ===============================
-       5. Manutention départ / arrivée
-    =============================== */
-    if (manutentionDepart === 'intensive') prix += 150;
-    if (manutentionArrivee === 'intensive') prix += 150;
+        /* =========================
+           4. ÉTAGES (SANS ASCENSEUR)
+        ========================= */
+        const etagesDepart = parseInt(data.get('etages_depart')) || 0;
+        const etagesArrivee = parseInt(data.get('etages_arrivee')) || 0;
 
-    /* ===============================
-       6. Étages sans ascenseur
-    =============================== */
-    if (ascDepart === 'non') prix += etagesDepart * 60;
-    if (ascArrivee === 'non') prix += etagesArrivee * 60;
+        if (data.get('ascenseur_depart') === 'non') {
+            total += etagesDepart * 35;
+        }
 
-    /* ===============================
-       7. Monte-charge
-    =============================== */
-    if (monteDepart === 'oui') prix -= 80;
-    if (monteArrivee === 'oui') prix -= 80;
+        if (data.get('ascenseur_arrivee') === 'non') {
+            total += etagesArrivee * 35;
+        }
 
-    /* ===============================
-       8. Fourchette FR
-    =============================== */
-    prix = Math.min(Math.max(prix, 480), 1780);
+        /* =========================
+           5. MANUTENTION
+        ========================= */
+        if (data.get('manutention_depart') === 'intensive') {
+            total *= 1.08;
+        }
 
-    /* ===============================
-       9. Résultat
-    =============================== */
-    document.getElementById('result').innerHTML =
-        `💰 Prix estimé : <span class="text-red-600">${prix.toFixed(0)} € TTC</span><br>
-        <span class="text-sm text-gray-400">Estimation incluant l’assurance</span>`;
+        if (data.get('manutention_arrivee') === 'intensive') {
+            total *= 1.08;
+        }
+
+        /* =========================
+           6. MONTE-CHARGE (RÉDUCTION)
+        ========================= */
+        if (data.get('monte_depart') === 'oui') total *= 0.95;
+        if (data.get('monte_arrivee') === 'oui') total *= 0.95;
+
+        /* =========================
+           7. ARRONDI PRO
+        ========================= */
+        total = Math.round(total / 10) * 10;
+
+        /* =========================
+           8. FOURCHETTE (PRO)
+        ========================= */
+        const min = Math.round(total * 0.95 / 10) * 10;
+        const max = Math.round(total * 1.05 / 10) * 10;
+
+        /* =========================
+           9. AFFICHAGE
+        ========================= */
+        result.innerHTML = `
+            📦 <strong>Volume estimé :</strong> ${volume.toFixed(1)} m³<br>
+            💰 <strong>Prix estimé :</strong> entre ${min.toLocaleString('fr-FR')} € et ${max.toLocaleString('fr-FR')} € TTC<br>
+            <span class="text-sm text-gray-400 block mt-2">
+                Estimation indicative basée sur les prix moyens pratiqués en France.
+            </span>
+        `;
+    });
 });
 </script>
+
+
 
 
 <br> 

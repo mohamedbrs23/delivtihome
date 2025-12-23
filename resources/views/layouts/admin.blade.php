@@ -21,20 +21,28 @@
             <div class="text-sm text-gray-400">Admin Panel</div>
         </div>
 
-        <nav class="flex-1 p-4 space-y-2">
-            <a href="{{ route('admin.quote_requests.index') }}" class="block px-4 py-2 rounded hover:bg-red-700 hover:text-white transition">
-                <i class="bi bi-speedometer2 mr-2"></i> Dashboard
-            </a>
-            <a href="{{ route('admin.messages.index') }}" class="block px-4 py-2 rounded hover:bg-red-700 hover:text-white transition">
-                <i class="bi bi-envelope-fill mr-2"></i> Messages 
-            </a>
-            <a href="{{ route('admin.quote_requests.export') }}" class="block px-4 py-2 rounded hover:bg-red-700 hover:text-white transition">
-                <i class="bi bi-download mr-2"></i> Export CSV
-            </a>
-            <a href="{{ route('home') }}" class="block px-4 py-2 rounded hover:bg-red-700 hover:text-white transition">
-                <i class="bi bi-house-door mr-2"></i> Retour au site
-            </a>
-        </nav>
+      <nav class="flex-1 p-4 space-y-2">
+    <a href="{{ route('admin.quote_requests.index') }}" class="block px-4 py-2 rounded hover:bg-red-700 hover:text-white transition">
+        <i class="bi bi-speedometer2 mr-2"></i> Dashboard
+    </a>
+    <a href="{{ route('admin.messages.index') }}" class="block px-4 py-2 rounded hover:bg-red-700 hover:text-white transition">
+        <i class="bi bi-envelope-fill mr-2"></i> Messages 
+    </a>
+        <!-- Nouveau lien Blog -->
+    <a href="{{ route('admin.blogs.index') }}" class="block px-4 py-2 rounded hover:bg-red-700 hover:text-white transition">
+        <i class="bi bi-journal-text mr-2"></i> Blog
+    </a>
+
+    <a href="{{ route('admin.quote_requests.export') }}" class="block px-4 py-2 rounded hover:bg-red-700 hover:text-white transition">
+        <i class="bi bi-download mr-2"></i> Export CSV
+    </a>
+
+
+    <a href="{{ route('home') }}" class="block px-4 py-2 rounded hover:bg-red-700 hover:text-white transition">
+        <i class="bi bi-house-door mr-2"></i> Retour au site
+    </a>
+</nav>
+
 
         <div class="p-4 border-t border-gray-700">
             <form action="{{ route('admin.logout') }}" method="POST">

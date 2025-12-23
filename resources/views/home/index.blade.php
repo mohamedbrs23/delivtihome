@@ -8,6 +8,17 @@
         <h6 class="text-3xl md:text-5xl font-extrabold text-black-900 leading-tight">
             Votre déménagement en<br class="hidden md:block"> France et en Europe, simple<br class="md:hidden"> et sans stress !
         </h6>
+        <div class="mt-6 flex justify-center">
+    <div class="flex items-center gap-3 bg-blue-50 border border-blue-200 px-6 py-3 rounded-full shadow">
+        <img src="https://upload.wikimedia.org/wikipedia/en/c/c3/Flag_of_France.svg"
+             alt="France"
+             class="w-6 h-4 rounded-sm">
+        <span class="font-semibold text-blue-900">
+            Entreprise française • Déménagement partout en France & Europe
+        </span>
+    </div>
+</div>
+
 
         <div class="mt-6 flex justify-center gap-4">
     {{-- Bouton principal rouge --}}
@@ -45,7 +56,7 @@
 
             <!-- Image 3 -->
             <div class="swiper-slide">
-                <img src="{{ asset('images/mlk.png') }}"
+                <img src="{{ asset('images/inst.jpg') }}"
                      class="w-full h-96 object-cover rounded-2xl"
                      alt="img3">
             </div>

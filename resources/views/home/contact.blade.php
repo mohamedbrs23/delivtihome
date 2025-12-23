@@ -36,16 +36,16 @@
     <div class="grid md:grid-cols-2 gap-6 mb-10">
 
      
-     <center>   <!-- Email -->
+      <!-- Email -->
         <div class="flex flex-col items-center bg-gray-100 p-6 rounded-xl shadow-sm">
             <i class="bi bi-envelope-fill text-4xl text-red-600 mb-3"></i>
             <h3 class="text-xl font-bold mb-2">Email</h3>
-            <a href="mailto:contact@votresite.com" class="text-red-600 font-semibold text-lg hover:underline">
-                contact@votresite.com
+            <a href="mailto:contact@delivtohome.com" class="text-red-600 font-semibold text-lg hover:underline">
+                contact@delivtohome.com
             </a>
         </div>
 
-    </div></center>
+    </div>
 
     <!-- Formulaire -->
 <form action="{{ route('contact.send') }}" method="POST" class="space-y-6">

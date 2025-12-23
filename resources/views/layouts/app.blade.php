@@ -37,6 +37,15 @@
                 <a href="#" class="hover:text-red-700"><i class="bi bi-facebook"></i></a>
                 <a href="#" class="hover:text-red-700"><i class="bi bi-instagram"></i></a>
                 <a href="#" class="hover:text-red-700"><i class="bi bi-whatsapp"></i></a>
+                <!-- Drapeau CSS -->
+<!-- Drapeau France CSS pur -->
+<div class="w-6 h-4 flex border">
+    <span class="w-2 h-full" style="background-color: #0055A4;"></span>
+    <span class="w-2 h-full" style="background-color: #FFFFFF;"></span>
+    <span class="w-2 h-full" style="background-color: #EF4135;"></span>
+</div>
+
+
             </div>
 
         </div>
@@ -70,6 +79,12 @@
        class="transition hover:text-red-500 font-medium">
        Devis en ligne
     </a>
+
+    <a href="{{ route('blog.index') }}" 
+   class="transition hover:text-red-500 font-medium">
+   Blog
+</a>
+
 </nav>
             </div>
             @if(Auth::check() && Auth::user()->is_admin)
@@ -100,9 +115,18 @@
         <!-- Mobile nav -->
         <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
             <div class="px-4 py-3 space-y-2">
-                <a href="{{ route('home') }}" class="block px-4 py-2 rounded hover:bg-white-100">Accueil</a>
+                <a href="{{ route('home') }}" class="block px-4 py-2 rounded hover:bg-white-100"><!-- Drapeau France CSS pur -->
+<div class="w-6 h-4 flex border">
+    <span class="w-2 h-full" style="background-color: #0055A4;"></span>
+    <span class="w-2 h-full" style="background-color: #FFFFFF;"></span>
+    <span class="w-2 h-full" style="background-color: #EF4135;"></span>
+</div>
+<br>
+Accueil</a>
                 <a href="{{ route('services') }}" class="block px-4 py-2 rounded hover:bg-white-100">Nos services</a>
                 <a href="{{ route('devis') }}" class="block px-4 py-2 rounded hover:bg-white-100">Devis en ligne</a>
+                <a href="{{ route('blog.index') }}" class="block px-4 py-2 rounded hover:bg-gray-100">Blog</a>
+
                 
 
                 <!-- CTA mobile identique -->

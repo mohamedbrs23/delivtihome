@@ -50,11 +50,15 @@
                <li class="flex items-center gap-2">
     <i class="bi bi-geo-alt text-red-700"></i>
     Lyon,
-    <span class="flex items-center gap-1">
-       
-        France
-         <img src="https://upload.wikimedia.org/wikipedia/en/c/c3/Flag_of_France.svg" alt="France" class="w-4 h-4">
-    </span>
+   <span class="inline-flex items-center gap-2">
+    France
+    <img 
+        src="https://upload.wikimedia.org/wikipedia/en/c/c3/Flag_of_France.svg"
+        alt="France"
+        class="h-4 w-auto inline-block align-middle"
+    >
+</span>
+
 </li>
             </ul>
 
