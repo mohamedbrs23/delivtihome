@@ -3,7 +3,16 @@
 @section('title', 'Devis de déménagement en 1h - Deliv To Home')
 
 @section('content')
-
+    <div class="mt-6 flex justify-center">
+    <div class="flex items-center gap-3 bg-blue-50 border border-blue-200 px-6 py-3 rounded-full shadow">
+        <img src="https://upload.wikimedia.org/wikipedia/en/c/c3/Flag_of_France.svg"
+             alt="France"
+             class="w-6 h-4 rounded-sm">
+        <span class="font-semibold text-blue-900">
+            Entreprise française • Déménagement partout en France & Europe
+        </span>
+    </div>
+</div>
 
 <div class="max-w-7xl mx-auto my-8">
   <div class="grid grid-cols-1 lg:grid-cols-2 bg-white rounded-2xl overflow-hidden shadow-lg">
@@ -187,13 +196,12 @@
 
    <div class="w-full min-h-screen rounded-2xl bg-black text-gray-200 p-8">
     <div class="w-full rounded-2xl shadow-lg p-8">
-        <h2 class="text-2xl font-bold text-white-700 mb-6 text-center">Calculez votre devis déménagement</h2>
+        <h2 class="text-2xl font-bold text-white mb-6 text-center">Calculez votre devis déménagement</h2>
         <p class="text-gray-400 mb-8 text-center">
             Estimez le coût de votre déménagement et découvrez vos économies potentielles !
         </p>
 
         <form id="estimateForm" class="space-y-6">
-            
 
             <!-- Superficie -->
             <div>
@@ -201,7 +209,6 @@
                 <input type="number" id="surface" name="surface" placeholder="Ex : 50"
                        class="w-full rounded-lg p-3 bg-gray-900 border border-gray-700 focus:border-red-700 focus:ring-1 focus:ring-red-700">
             </div>
-
 
             <!-- Type de logement -->
             <div class="grid grid-cols-2 gap-4">
@@ -239,7 +246,7 @@
                 </div>
             </div>
 
-            <!-- Remplissage -->
+            <!-- Charge du logement -->
             <div>
                 <label class="block mb-2 font-semibold">Charge du logement</label>
                 <select name="charge" class="w-full rounded-lg p-3 bg-gray-900 border border-gray-700 focus:border-red-700 focus:ring-1 focus:ring-red-700">
@@ -277,42 +284,48 @@
                     </select>
                 </div>
             </div>
-<!-- Manutention -->
-<div class="grid grid-cols-2 gap-4">
-    <div>
-        <label class="block mb-2 font-semibold">
-            Manutention (départ)
-        </label>
-        <select name="manutention_depart"
-                class="w-full rounded-lg p-3 bg-gray-900 border border-gray-700
-                       focus:border-red-700 focus:ring-1 focus:ring-red-700">
-            <option value="standard">Standard</option>
-            <option value="intensive">Intensive</option>
-        </select>
-    </div>
 
-    <div>
-        <label class="block mb-2 font-semibold">
-            Manutention (arrivée)
-        </label>
-        <select name="manutention_arrivee"
-                class="w-full rounded-lg p-3 bg-gray-900 border border-gray-700
-                       focus:border-red-700 focus:ring-1 focus:ring-red-700">
-            <option value="standard">Standard</option>
-            <option value="intensive">Intensive</option>
-        </select>
-    </div>
-</div>
+            <!-- Manutention -->
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block mb-2 font-semibold">Manutention (départ)</label>
+                    <select name="manutention_depart" class="w-full rounded-lg p-3 bg-gray-900 border border-gray-700 focus:border-red-700 focus:ring-1 focus:ring-red-700">
+                        <option value="standard">Standard</option>
+                        <option value="intensive">Intensive</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-2 font-semibold">Manutention (arrivée)</label>
+                    <select name="manutention_arrivee" class="w-full rounded-lg p-3 bg-gray-900 border border-gray-700 focus:border-red-700 focus:ring-1 focus:ring-red-700">
+                        <option value="standard">Standard</option>
+                        <option value="intensive">Intensive</option>
+                    </select>
+                </div>
+            </div>
 
-
-
-            <!-- Formule de déménagement -->
+            <!-- Formule -->
             <div>
                 <label class="block mb-2 font-semibold">Formule choisie</label>
                 <select name="formule" class="w-full rounded-lg p-3 bg-gray-900 border border-gray-700 focus:border-red-700 focus:ring-1 focus:ring-red-700">
                     <option value="eco">Formule Eco</option>
                     <option value="standard">Formule Standard</option>
                     <option value="cle">Formule Clé en main</option>
+                </select>
+            </div>
+
+            <!-- Distance -->
+            <div>
+                <label for="distance" class="block mb-2 font-semibold">Distance du déménagement (km)</label>
+                <input type="number" id="distance" name="distance" placeholder="Ex : 50"
+                       class="w-full rounded-lg p-3 bg-gray-900 border border-gray-700 focus:border-red-700 focus:ring-1 focus:ring-red-700">
+            </div>
+
+            <!-- Objets lourds -->
+            <div>
+                <label class="block mb-2 font-semibold">Objets encombrants</label>
+                <select name="objets_lourds" class="w-full rounded-lg p-3 bg-gray-900 border border-gray-700 focus:border-red-700 focus:ring-1 focus:ring-red-700">
+                    <option value="non">Non</option>
+                    <option value="oui">Oui</option>
                 </select>
             </div>
 
@@ -330,6 +343,7 @@
     </div>
 </div>
 
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -339,25 +353,25 @@ document.addEventListener('DOMContentLoaded', function () {
     btn.addEventListener('click', function () {
 
         const surface = parseFloat(document.getElementById('surface').value);
+        const distance = parseFloat(document.getElementById('distance').value);
 
         if (!surface || surface <= 0) {
             result.innerHTML = "❌ Veuillez saisir une superficie valide.";
             return;
         }
 
+        if (!distance || distance <= 0) {
+            result.innerHTML = "❌ Veuillez saisir une distance valide.";
+            return;
+        }
+
         const form = document.getElementById('estimateForm');
         const data = new FormData(form);
 
-        /* =========================
-           1. VOLUME RÉALISTE (T1 → T7)
-           ≈ 0,45 m³ / m²
-        ========================= */
+        // 1. Volume estimé
         const volume = surface * 0.45;
 
-        /* =========================
-           2. PRIX AU M³ (LOCAL)
-           Prix moyens FR
-        ========================= */
+        // 2. Prix par formule
         let prixM3 = 0;
         switch (data.get('formule')) {
             case 'eco': prixM3 = 25; break;
@@ -367,67 +381,47 @@ document.addEventListener('DOMContentLoaded', function () {
 
         let total = volume * prixM3;
 
-        /* =========================
-           3. CHARGE DU LOGEMENT
-        ========================= */
-        if (data.get('charge') === 'charge') {
-            total *= 1.10; // +10% (réaliste)
-        }
+        // 3. Charge du logement
+        if (data.get('charge') === 'charge') total *= 1.10;
 
-        /* =========================
-           4. ÉTAGES (SANS ASCENSEUR)
-        ========================= */
+        // 4. Étages sans ascenseur
         const etagesDepart = parseInt(data.get('etages_depart')) || 0;
         const etagesArrivee = parseInt(data.get('etages_arrivee')) || 0;
+        if (data.get('ascenseur_depart') === 'non') total += etagesDepart * 35;
+        if (data.get('ascenseur_arrivee') === 'non') total += etagesArrivee * 35;
 
-        if (data.get('ascenseur_depart') === 'non') {
-            total += etagesDepart * 35;
-        }
+        // 5. Manutention
+        if (data.get('manutention_depart') === 'intensive') total *= 1.08;
+        if (data.get('manutention_arrivee') === 'intensive') total *= 1.08;
 
-        if (data.get('ascenseur_arrivee') === 'non') {
-            total += etagesArrivee * 35;
-        }
-
-        /* =========================
-           5. MANUTENTION
-        ========================= */
-        if (data.get('manutention_depart') === 'intensive') {
-            total *= 1.08;
-        }
-
-        if (data.get('manutention_arrivee') === 'intensive') {
-            total *= 1.08;
-        }
-
-        /* =========================
-           6. MONTE-CHARGE (RÉDUCTION)
-        ========================= */
+        // 6. Monte-charge
         if (data.get('monte_depart') === 'oui') total *= 0.95;
         if (data.get('monte_arrivee') === 'oui') total *= 0.95;
 
-        /* =========================
-           7. ARRONDI PRO
-        ========================= */
+        // 7. Distance
+        if (distance <= 50) total *= 1;        // local
+        else if (distance <= 200) total *= 1.2; // régional
+        else total *= 1.5;                      // national / longue distance
+
+        // 8. Objets lourds
+        if (data.get('objets_lourds') === 'oui') total *= 1.10;
+
+        // 9. Arrondi
         total = Math.round(total / 10) * 10;
 
-        /* =========================
-           8. FOURCHETTE (PRO)
-        ========================= */
+        // 10. Fourchette ±5%
         const min = Math.round(total * 0.95 / 10) * 10;
         const max = Math.round(total * 1.05 / 10) * 10;
 
-        /* =========================
-           9. AFFICHAGE
-        ========================= */
+        // 11. Affichage
         result.innerHTML = `
-            📦 <strong>Volume estimé :</strong> ${volume.toFixed(1)} m³<br>
+             <strong>Volume estimé :</strong> ${volume.toFixed(1)} m³<br>
             💰 <strong>Prix estimé :</strong> entre ${min.toLocaleString('fr-FR')} € et ${max.toLocaleString('fr-FR')} € TTC<br>
-            <span class="text-sm text-gray-400 block mt-2">
-                Estimation indicative basée sur les prix moyens pratiqués en France.
-            </span>
+          
         `;
     });
 });
+
 </script>
 
 

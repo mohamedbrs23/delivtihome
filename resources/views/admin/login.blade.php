@@ -31,8 +31,19 @@
                        required>
             </div>
 
+            <!-- reCAPTCHA -->
+            <div class="g-recaptcha mt-4"
+                 data-sitekey="{{ env('RECAPTCHA_SITE_KEY') }}">
+            </div>
+
+            @if ($errors->has('g-recaptcha-response'))
+                <p class="text-red-600 text-sm mt-2">
+                    {{ $errors->first('g-recaptcha-response') }}
+                </p>
+            @endif
+
             <button type="submit"
-                    class="w-full bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-4 rounded">
+                    class="w-full bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-4 rounded mt-4">
                 Se connecter
             </button>
         </form>
@@ -40,3 +51,6 @@
 
 </div>
 @endsection
+
+{{-- ✅ SCRIPT OBLIGATOIRE --}}
+<script src="https://www.google.com/recaptcha/api.js?hl=fr" async defer></script>

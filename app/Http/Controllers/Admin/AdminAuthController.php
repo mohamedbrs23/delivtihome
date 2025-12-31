@@ -4,58 +4,111 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use App\Models\QuoteRequest;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
+
 
 class AdminAuthController extends Controller
 {
-    private $adminEmail = 'delivtohom@gmail.com';
-    private $adminPassword = 'delivtohom2025';
-
     public function showLoginForm()
     {
         return view('admin.login');
     }
 
-    public function login(Request $request)
-    {
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string',
-        ]);
+  
+public function login(Request $request)
+{
+    $request->validate([
+        'email' => 'required|email',
+        'password' => 'required|string',
+        'g-recaptcha-response' => 'required',
+    ]);
+    // Vérification reCAPTCHA
+$response = Http::asForm()->post(
+    'https://www.google.com/recaptcha/api/siteverify',
+    [
+        'secret' => env('RECAPTCHA_SECRET_KEY'),
+        'response' => $request->input('g-recaptcha-response'),
+        'remoteip' => $request->ip(),
+    ]
+);
 
-        // Connexion via credentials hardcodés
-        if ($request->email === $this->adminEmail && $request->password === $this->adminPassword) {
-            // On peut utiliser session manuelle si tu ne veux pas de guard
-            session(['admin_logged' => true]);
-            return redirect('/admin/quote-requests');
-        }
+$result = $response->json();
 
-        return back()->withErrors([
-            'email' => 'Identifiants incorrects.'
-        ]);
-    }
+if (!($result['success'] ?? false)) {
+    return back()->withErrors([
+        'g-recaptcha-response' => 'Veuillez confirmer que vous n’êtes pas un robot.',
+    ])->withInput();
+}
 
-    public function logout()
-    {
-        // Supprime la session admin
-        session()->forget('admin_logged');
-        return redirect()->route('admin.login');
-    }
+
+    $adminEmail = config('admin.email');
+    $adminPassword = config('admin.password');
+
+if (
+    $request->email === $adminEmail &&
+    Hash::check($request->password, $adminPassword)
+) {
+    // Regénère l'ID de session pour éviter fixation
+    $request->session()->regenerate();
+
+    // Stocke les informations pour renforcer la session
+    session([
+        'admin_logged' => true,
+        'admin_ip' => $request->ip(),
+        'admin_agent' => $request->userAgent(),
+    ]);
+
+    return redirect()->route('admin.quote_requests.index');
+}
+
+    return back()->withErrors([
+        'email' => 'Identifiants incorrects.',
+    ]);
+}
+
+   public function logout(Request $request)
+{
+    // Détruit complètement la session
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect()->route('admin.login');
+}
+
 
     public function dashboard()
     {
-        // Total demandes
         $quotes_total = QuoteRequest::count();
         $quotes_new = QuoteRequest::where('processed', 0)->count();
         $quotes = QuoteRequest::latest()->take(10)->get();
 
-        // Visites du site : à adapter selon ton tracking
+        // Si la table existe
         $visits_total = \DB::table('site_visits')->count();
-        $visits_today = \DB::table('site_visits')->whereDate('created_at', now())->count();
+        $visits_today = \DB::table('site_visits')
+            ->whereDate('created_at', now())
+            ->count();
 
         return view('admin.dashboard', compact(
-            'quotes_total', 'quotes_new', 'quotes', 'visits_total', 'visits_today'
+            'quotes_total',
+            'quotes_new',
+            'quotes',
+            'visits_total',
+            'visits_today'
         ));
     }
+   public static function checkAdminSession()
+{
+    if (
+        !session()->has('admin_logged') ||
+        session('admin_ip') !== request()->ip() ||
+        session('admin_agent') !== request()->userAgent()
+    ) {
+        // Détruit la session au cas où
+        session()->flush();
+        abort(403, 'Accès interdit');
+    }
+}
+
 }

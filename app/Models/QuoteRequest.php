@@ -18,6 +18,7 @@ class QuoteRequest extends Model
         'phone',
         'email',
         'accept_terms',
+        'description',
         'surface',
         'type_depart',
         'type_arrivee',

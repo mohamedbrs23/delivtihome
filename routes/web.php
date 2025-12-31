@@ -69,7 +69,9 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
 // Auth Admin
 Route::get('/admin/login', [AdminAuthController::class, 'showLoginForm'])->name('admin.login');
-Route::post('/admin/login', [AdminAuthController::class, 'login']);
+Route::post('/admin/login', [AdminAuthController::class, 'login'])
+    ->middleware('throttle:5,1');
+
 Route::post('/admin/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 Route::post('/contact/send', [ContactController::class, 'send'])->name('contact.send');
 
@@ -80,6 +82,8 @@ Route::post('/contact/send', [ContactController::class, 'send'])->name('contact.
 |--------------------------------------------------------------------------
 */
 Route::get('/guide-demenagement', [PageController::class, 'guideDemenagement'])->name('guide.demenagement');
+Route::get('/mentions-legales', [App\Http\Controllers\PageController::class, 'mentionsLegales'])->name('pages.mentions-legales');
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');

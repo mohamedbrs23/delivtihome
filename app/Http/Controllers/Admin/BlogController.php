@@ -9,23 +9,42 @@ use Illuminate\Support\Str;
 
 class BlogController extends Controller
 {
+    /*****************************
+     *  🔹 Vérification Admin
+     *****************************/
+    private function checkAdmin()
+    {
+        if (!session()->has('admin_logged')) {
+            return redirect()->route('admin.login')->send();
+        }
+    }
+
+    /*****************************
+     *  🔹 Actions Admin
+     *****************************/
+
     // Liste des articles
     public function index()
     {
-        $blogs = Blog::latest()->paginate(10); // pagination admin
+        $this->checkAdmin();
+
+        $blogs = Blog::latest()->paginate(10);
         return view('admin.blogs.index', compact('blogs'));
     }
 
     // Formulaire création
     public function create()
     {
+        $this->checkAdmin();
+
         return view('admin.blogs.create');
     }
 
     // Stockage nouvel article
     public function store(Request $request)
     {
-        // Validation
+        $this->checkAdmin();
+
         $request->validate([
             'title'   => 'required|string|max:255',
             'excerpt' => 'required|string',
@@ -36,15 +55,11 @@ class BlogController extends Controller
 
         $data = $request->only(['title', 'excerpt', 'content', 'status']);
 
-        // Slug unique
         $slug = Str::slug($request->title);
         $count = Blog::where('slug', $slug)->count();
-        if ($count > 0) {
-            $slug .= '-' . ($count + 1);
-        }
+        if ($count > 0) $slug .= '-' . ($count + 1);
         $data['slug'] = $slug;
 
-        // Upload image si présent
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('blogs', 'public');
         }
@@ -57,12 +72,16 @@ class BlogController extends Controller
     // Formulaire édition
     public function edit(Blog $blog)
     {
+        $this->checkAdmin();
+
         return view('admin.blogs.edit', compact('blog'));
     }
 
     // Mise à jour article
     public function update(Request $request, Blog $blog)
     {
+        $this->checkAdmin();
+
         $request->validate([
             'title'   => 'required|string|max:255',
             'excerpt' => 'required|string',
@@ -73,20 +92,13 @@ class BlogController extends Controller
 
         $data = $request->only(['title', 'excerpt', 'content', 'status']);
 
-        // Slug unique (ignore l'article actuel)
         $slug = Str::slug($request->title);
         $count = Blog::where('slug', $slug)->where('id', '!=', $blog->id)->count();
-        if ($count > 0) {
-            $slug .= '-' . ($count + 1);
-        }
+        if ($count > 0) $slug .= '-' . ($count + 1);
         $data['slug'] = $slug;
 
-        // Upload nouvelle image si présente
         if ($request->hasFile('image')) {
-            // Supprime ancienne image si existante
-            if ($blog->image) {
-                \Storage::disk('public')->delete($blog->image);
-            }
+            if ($blog->image) \Storage::disk('public')->delete($blog->image);
             $data['image'] = $request->file('image')->store('blogs', 'public');
         }
 
@@ -98,11 +110,9 @@ class BlogController extends Controller
     // Supprimer article
     public function destroy(Blog $blog)
     {
-        // Supprime image si existe
-        if ($blog->image) {
-            \Storage::disk('public')->delete($blog->image);
-        }
+        $this->checkAdmin();
 
+        if ($blog->image) \Storage::disk('public')->delete($blog->image);
         $blog->delete();
 
         return redirect()->route('admin.blogs.index')->with('success', 'Article supprimé !');

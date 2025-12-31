@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>@yield('title', 'Deliv To Home')</title>
 <link rel="icon" type="image/png" href="{{ asset('images/logo.jpg') }}">
+<script src="https://www.google.com/recaptcha/api.js?hl=fr" async defer></script>
 
     <!-- Tailwind Play CDN (prototype rapide) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -36,7 +37,7 @@
             <div class="flex items-center gap-4">
                 <a href="#" class="hover:text-red-700"><i class="bi bi-facebook"></i></a>
                 <a href="#" class="hover:text-red-700"><i class="bi bi-instagram"></i></a>
-                <a href="#" class="hover:text-red-700"><i class="bi bi-whatsapp"></i></a>
+                
                 <!-- Drapeau CSS -->
 <!-- Drapeau France CSS pur -->
 <div class="w-6 h-4 flex border">
@@ -153,6 +154,8 @@ Accueil</a>
      @include('layouts.footer')
 
     <script src="{{ asset('js/devis-calculator.js') }}"></script>
+    <script src="https://www.google.com/recaptcha/api.js?hl=fr" async defer></script>
+
 
 </body>
 </html>

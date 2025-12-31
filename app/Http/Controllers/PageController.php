@@ -10,4 +10,9 @@ class PageController extends Controller
     {
         return view('pages.guide-demenagement');
     }
+    public function mentionsLegales()
+{
+    return view('pages.mentions-legales');
+}
+
 }

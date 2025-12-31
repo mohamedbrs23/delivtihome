@@ -1,6 +1,8 @@
 @extends('layouts.app')
+@section('title','Nos Articles - Deliv To Home')
 
 @section('content')
+
 <div class="max-w-7xl mx-auto px-4 py-12">
     <h1 class="text-4xl font-bold mb-10 text-center text-gray-900">Nos articles
         <div class="mx-auto mt-2 w-20 h-1 bg-red-700 rounded-full"></div>

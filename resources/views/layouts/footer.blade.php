@@ -24,6 +24,8 @@
                 <li><a href="{{ url('/devis') }}" class="hover:text-red-700 transition">Demander un devis</a></li>
                 <li><a href="{{ url('/contact') }}" class="hover:text-red-700 transition">Contact</a></li>
                   <li><a href="{{ route('guide.demenagement') }}" class="hover:text-red-700 transition">Guide Déménagement</a></li> <!-- nouveau lien -->
+                   <li> <a href="{{ route('pages.mentions-legales') }}" class="hover:text-red-700 transition">Mentions légales</a></li> <!-- nouveau lien -->
+   
             </ul>
         </div>
 
@@ -32,9 +34,13 @@
             <h3 class="text-white text-lg font-semibold mb-4">Nos services</h3>
             <ul class="space-y-2 text-sm">
                 <li class="hover:text-red-700 transition">Déménagement national</li>
+                <li class="hover:text-red-700 transition">Déménagement international</li>
                 <li class="hover:text-red-700 transition">Transport & livraison</li>
                 <li class="hover:text-red-700 transition">Montage & installation</li>
+                <li class="hover:text-red-700 transition">Emballage & protection des biens</li>
                 <li class="hover:text-red-700 transition">Déménagement sur mesure</li>
+                <li class="hover:text-red-700 transition">Gestion administrative du déménagement</li>
+
             </ul>
         </div>
 
@@ -66,7 +72,7 @@
             <div class="flex gap-4 mt-4 text-xl">
                 <a href="#" class="hover:text-red-700"><i class="bi bi-facebook"></i></a>
                 <a href="#" class="hover:text-red-700"><i class="bi bi-instagram"></i></a>
-                <a href="#" class="hover:text-red-700"><i class="bi bi-whatsapp"></i></a>
+               
             </div>
         </div>
 

@@ -53,6 +53,15 @@
                 </p>
             </div>
         </div>
+        {{-- Section Description --}}
+<div class="border-b border-gray-700 pb-4">
+    <h2 class="text-xl font-semibold mb-3 text-red-700">Description du client</h2>
+
+    <div class="bg-gray-800 rounded-xl p-4 text-gray-200 whitespace-pre-line">
+        {{ $quote->description ?? 'Aucune description fournie.' }}
+    </div>
+</div>
+
 
         {{-- Actions --}}
         <div class="mt-6 flex flex-wrap gap-3">

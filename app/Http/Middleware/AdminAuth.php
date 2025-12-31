@@ -9,8 +9,12 @@ class AdminAuth
 {
     public function handle(Request $request, Closure $next)
     {
-        // Vérifie si l'admin est connecté
-        if (!session()->has('admin_logged_in')) {
+        if (
+            !session()->has('admin_logged') ||
+            session('admin_ip') !== $request->ip() ||
+            session('admin_agent') !== $request->userAgent()
+        ) {
+            session()->flush(); // détruit la session si info non valide
             return redirect()->route('admin.login');
         }
 
